@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tofariasti.github.io/atacadao-miranda-moveis/sitemap.xml
