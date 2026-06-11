@@ -6,11 +6,11 @@ module.exports = {
       colors: {
         brand: {
           50: '#fffbeb',
-          100: '#fef3c7',
-          400: '#fbbf24',
-          500: '#e31e24',
-          600: '#b91c1c',
-          700: '#991b1b',
+          100: '#f6efc8',
+          400: '#edcd25',
+          500: '#c01010',
+          600: '#901010',
+          700: '#700c0c',
         },
         warm: {
           800: '#1a1a1a',
@@ -18,14 +18,14 @@ module.exports = {
           950: '#000000',
         },
         accent: {
-          yellow: '#fbbf24',
-          red: '#e31e24',
+          yellow: '#edcd25',
+          red: '#c01010',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Bebas Neue"', 'Inter', 'system-ui', 'sans-serif'],
-        friendly: ['"Oswald"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"DM Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        friendly: ['"DM Sans"', 'Inter', 'system-ui', 'sans-serif'],
       },
       animation: {
         'spin-slow': 'spin 12s linear infinite',
@@ -38,8 +38,8 @@ module.exports = {
       },
       keyframes: {
         'pulse-glow': {
-          '0%, 100%': { boxShadow: '0 0 20px rgba(227, 30, 36, 0.35)' },
-          '50%': { boxShadow: '0 0 40px rgba(251, 191, 36, 0.55)' },
+          '0%, 100%': { boxShadow: '0 0 20px rgba(192, 16, 16, 0.35)' },
+          '50%': { boxShadow: '0 0 40px rgba(237, 205, 37, 0.55)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0)' },

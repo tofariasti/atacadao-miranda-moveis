@@ -48,16 +48,18 @@
 
 > **Pendência:** validar com o cliente qual número usar como principal no site.
 
-## Paleta extraída (marca ❤️💛)
+## Paleta extraída do logo oficial
 
 | Cor | Hex | Uso |
 |-----|-----|-----|
-| Vermelho | `#E31E24` | Primária, CTAs, destaques |
-| Vermelho escuro | `#B91C1C` | Hover, estados ativos |
-| Amarelo | `#FBBF24` | Destaques, badges, gradiente |
-| Preto | `#000000` | Hero, header, fundos de impacto |
-| Gradiente | `#FBBF24 → #E31E24` | Botões e bordas especiais |
-| Creme | `#FFFBEB` | Fundos suaves das seções |
+| Vermelho (fundo logo) | `#C01010` | Primária, CTAs, destaques |
+| Vermelho escuro | `#901010` | Hover, estados ativos |
+| Amarelo (texto BALTAZAR) | `#EDCD25` | Destaques, badges, gradiente |
+| Amarelo escuro | `#C4B129` | Acentos secundários |
+| Branco (Miranda) | `#F6F6F6` | Texto sobre vermelho |
+| Preto | `#000000` | Hero, header, container do logo |
+| Gradiente | `#EDCD25 → #C01010` | Botões e bordas especiais |
+| Creme | `#F6EFC8` | Fundos suaves das seções |
 | WhatsApp | `#25D366` | Botões de contato |
 
 Tipografia: **Bebas Neue** (títulos) + **Oswald** (eyebrows) + **Inter** (corpo).

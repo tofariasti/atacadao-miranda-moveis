@@ -277,7 +277,10 @@ function syncGaleriaToConfig(posts) {
     .join(',\n');
   const block = `  galeria: [\n${items},\n  ],`;
   const src = fs.readFileSync(CONFIG_FILE, 'utf8');
-  const next = src.replace(/  galeria: \[[\s\S]*?\],\n\n  googleReviewsJson:/, `${block}\n\n  googleReviewsJson:`);
+  let next = src.replace(/  galeria: \[[\s\S]*?\],\n\n  faq:/, `${block}\n\n  faq:`);
+  if (next === src) {
+    next = src.replace(/  galeria: \[[\s\S]*?\],/, block);
+  }
   if (next !== src) {
     fs.writeFileSync(CONFIG_FILE, next, 'utf8');
     console.log('config.js galeria atualizada');

@@ -185,27 +185,129 @@ Aguardo confirmação. Obrigado!`;
     track.innerHTML = items + items;
   }
 
+  function renderHeroDestaque() {
+    const destaque = config.heroDestaque;
+    if (!destaque) return;
+
+    const img = document.getElementById('hero-destaque-img');
+    const badge = document.getElementById('hero-destaque-badge');
+    const nome = document.getElementById('hero-destaque-nome');
+    const preco = document.getElementById('hero-destaque-preco');
+    const precoAntigo = document.getElementById('hero-destaque-preco-antigo');
+
+    if (img && destaque.imagem) {
+      img.src = assetUrl(destaque.imagem.startsWith('/') ? destaque.imagem : '/' + destaque.imagem);
+      img.alt = destaque.titulo || 'Oferta em destaque';
+    }
+    if (badge) badge.textContent = destaque.badge || 'Oferta';
+    if (nome) nome.textContent = destaque.titulo || '';
+    if (preco) preco.textContent = destaque.preco || '';
+    if (precoAntigo) {
+      if (destaque.precoAntigo) {
+        precoAntigo.textContent = destaque.precoAntigo;
+        precoAntigo.classList.remove('hidden');
+      } else {
+        precoAntigo.textContent = '';
+        precoAntigo.classList.add('hidden');
+      }
+    }
+  }
+
+  function renderDeptPills() {
+    const container = document.getElementById('dept-pills');
+    if (!container) return;
+    const items = config.departamentos || [];
+    container.innerHTML = items
+      .map(
+        (d) =>
+          `<a href="#ofertas" class="dept-pill" data-dept="${escapeHtml(d.titulo)}">${escapeHtml(d.titulo)}</a>`
+      )
+      .join('');
+  }
+
   function renderOfertas() {
     const grid = document.getElementById('ofertas-grid');
     if (!grid) return;
+    const isStore = document.body.classList.contains('store-layout');
+
     grid.innerHTML = (config.ofertas || [])
-      .map(
-        (o, i) => `
+      .map((o, i) => {
+        if (!isStore) {
+          return `
       <article class="offer-card reveal tilt-card" style="--reveal-delay:${i * 0.08}s">
         <span class="offer-card__badge">${escapeHtml(o.badge || 'Oferta')}</span>
         <h3 class="offer-card__title">${escapeHtml(o.titulo)}</h3>
         <p class="offer-card__detail">${escapeHtml(o.detalhe)}</p>
         <p class="offer-card__price">${escapeHtml(o.preco)}</p>
         <a href="#televendas" class="offer-card__cta">Quero este produto</a>
-      </article>`
-      )
+      </article>`;
+        }
+
+        const imgPath = o.imagem ? assetUrl(o.imagem.startsWith('/') ? o.imagem : '/' + o.imagem) : '';
+        const precoAntigo = o.precoAntigo
+          ? `<span class="product-card__price-old">${escapeHtml(o.precoAntigo)}</span>`
+          : '';
+
+        return `
+      <article class="product-card reveal" style="--reveal-delay:${i * 0.06}s" data-product="${escapeHtml(o.titulo)}">
+        <div class="product-card__media">
+          ${imgPath ? `<img src="${escapeHtml(imgPath)}" alt="${escapeHtml(o.titulo)}" loading="lazy" width="400" height="400" />` : ''}
+          <span class="product-card__badge">${escapeHtml(o.badge || 'Oferta')}</span>
+        </div>
+        <div class="product-card__body">
+          ${o.departamento ? `<span class="product-card__dept">${escapeHtml(o.departamento)}</span>` : ''}
+          <h3 class="product-card__title">${escapeHtml(o.titulo)}</h3>
+          <p class="product-card__detail">${escapeHtml(o.detalhe)}</p>
+          <div class="product-card__prices">
+            ${precoAntigo}
+            <span class="product-card__price">${escapeHtml(o.preco)}</span>
+          </div>
+          <a href="#televendas" class="product-card__cta" data-prefill-product="${escapeHtml(o.titulo)}">Comprar pelo WhatsApp</a>
+        </div>
+      </article>`;
+      })
       .join('');
+
+    grid.querySelectorAll('[data-prefill-product]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const produto = btn.getAttribute('data-prefill-product');
+        const input = document.getElementById('tv-produto');
+        const select = document.getElementById('tv-departamento');
+        if (input && produto) input.value = produto;
+        const oferta = (config.ofertas || []).find((o) => o.titulo === produto);
+        if (select && oferta?.departamento) select.value = oferta.departamento;
+      });
+    });
   }
 
   function renderServicos() {
     const grid = document.getElementById('servicos-grid') || document.getElementById('departamentos-grid');
     if (!grid) return;
     const items = config.departamentos || config.servicos || [];
+    const isStore = document.body.classList.contains('store-layout');
+
+    if (isStore) {
+      grid.className = 'category-grid';
+      grid.innerHTML = items
+        .map(
+          (s, i) => {
+            const imgPath = s.imagem ? assetUrl(s.imagem.startsWith('/') ? s.imagem : '/' + s.imagem) : '';
+            return `
+        <a href="#ofertas" class="category-card reveal" style="--reveal-delay:${i * 0.05}s">
+          <div class="category-card__img">
+            ${imgPath ? `<img src="${escapeHtml(imgPath)}" alt="${escapeHtml(s.titulo)}" loading="lazy" width="320" height="320" />` : ''}
+          </div>
+          <div class="category-card__body">
+            <h3 class="category-card__title">${escapeHtml(s.titulo)}</h3>
+            <p class="category-card__desc">${escapeHtml(s.descricao)}</p>
+          </div>
+        </a>`;
+          }
+        )
+        .join('');
+      return;
+    }
+
     grid.innerHTML = items
       .map(
         (s, i) => `
@@ -737,7 +839,7 @@ Aguardo confirmação. Obrigado!`;
         vx: (Math.random() - 0.5) * 0.5,
         vy: Math.random() * 0.6 + 0.15,
         alpha: Math.random() * 0.45 + 0.15,
-        color: Math.random() > 0.5 ? '227, 30, 36' : '251, 191, 36',
+        color: Math.random() > 0.5 ? '192, 16, 16' : '237, 205, 37',
       };
     }
 
@@ -794,6 +896,8 @@ Aguardo confirmação. Obrigado!`;
     applyHeroPoster();
     applyLogoImages();
     applySeoMeta();
+    renderHeroDestaque();
+    renderDeptPills();
     renderMarcas();
     renderServicos();
     renderOfertas();
@@ -811,7 +915,7 @@ Aguardo confirmação. Obrigado!`;
     initScrollReveal();
     initTiltCards();
     initParallax();
-    initParticles();
+    if (!document.body.classList.contains('store-layout')) initParticles();
 
     const year = document.getElementById('year');
     if (year) year.textContent = String(new Date().getFullYear());
